@@ -1,0 +1,56 @@
+<idea-plugin url="https://saascity.io/integrations/jetbrains">
+    <id>io.saascity.jetbrains</id>
+    <name>SaaSCity Launch Readiness</name>
+    <version>1.0.0</version>
+    <vendor email="support@saascity.io" url="https://saascity.io">SaaSCity</vendor>
+
+    <idea-version since-build="232"/>
+    <depends>com.intellij.modules.platform</depends>
+
+    <description><![CDATA[
+        <p>Audit your SaaS or AI product homepage before launch, discover curated startup directories with Ahrefs Domain Rating (DR), and check your live <a href="https://saascity.io">SaaSCity</a> listings directly inside any JetBrains IDE.</p>
+        <h3>Features</h3>
+        <ul>
+            <li><b>Check Launch Readiness</b> — Audits any homepage the way directory scrapers and link-preview bots see it (static HTML without JavaScript): HTTPS, <code>noindex</code>, title, meta description, <code>og:image</code> load verification, X card, favicon, canonical tag, viewport, <code>&lt;h1&gt;</code>, JSON-LD, <code>robots.txt</code>, <code>sitemap.xml</code>, response time, and parked/404 detection. Automatically detects <code>homepage</code> from your project's <code>package.json</code> and opens a scored 0–100 report with actionable fixes.</li>
+            <li><b>Recommend Launch Directories</b> — Fetches curated directory picks for SaaS, AI, Developer Tools, or general software from SaaSCity's 1,600+ directory dataset with Ahrefs DR, <code>dofollow</code>/<code>nofollow</code> link type, pricing, and human review notes.</li>
+            <li><b>Check My SaaSCity Listings</b> — Connect an optional Maker API key (<code>scm_live_...</code>) to inspect live listing status (<code>in_review</code>, <code>scheduled</code>, <code>live</code>), upvotes, points, launch week, and backlink type.</li>
+        </ul>
+        <h3>Keyless by Default</h3>
+        <p><b>Tools &rarr; SaaSCity &rarr; Check Launch Readiness</b> and <b>Recommend Launch Directories</b> call the public MCP endpoint at <code>https://saascity.io/api/mcp</code> and need no account or API key. Listing status checks are strictly read-only via <code>https://saascity.io/api/maker/v1/listings</code>.</p>
+    ]]></description>
+
+    <change-notes><![CDATA[
+        <h3>1.0.0</h3>
+        <ul>
+            <li>Added <b>Tools &rarr; SaaSCity &rarr; Check Launch Readiness</b> with automatic <code>package.json</code> homepage detection, interactive HTML report dialog, Markdown copy, and browser preview.</li>
+            <li>Added <b>Tools &rarr; SaaSCity &rarr; Recommend Launch Directories</b> for SaaS, AI, Developer Tools, and general launches.</li>
+            <li>Added <b>Tools &rarr; SaaSCity &rarr; Check My SaaSCity Listings</b> via read-only Maker API key (<code>scm_live_...</code>).</li>
+        </ul>
+    ]]></change-notes>
+
+    <actions>
+        <group id="SaaSCity.ToolsMenu"
+               text="SaaSCity"
+               description="SaaSCity homepage launch readiness and startup directory tools"
+               popup="true">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <action id="SaaSCity.CheckLaunchReadiness"
+                    class="io.saascity.jetbrains.CheckLaunchReadinessAction"
+                    text="Check Launch Readiness..."
+                    description="Audit a product homepage via SaaSCity MCP and view a 0-100 score with fixes"/>
+            <action id="SaaSCity.RecommendDirectories"
+                    class="io.saascity.jetbrains.RecommendDirectoriesAction"
+                    text="Recommend Launch Directories..."
+                    description="Browse curated launch directories with Ahrefs DR, link type, pricing, and review notes"/>
+            <action id="SaaSCity.ViewListings"
+                    class="io.saascity.jetbrains.ViewListingsAction"
+                    text="Check My SaaSCity Listings..."
+                    description="View your SaaSCity listings, status, upvotes, points, and launch week"/>
+            <separator/>
+            <action id="SaaSCity.OpenWebsite"
+                    class="io.saascity.jetbrains.OpenSaasCityAction"
+                    text="Open SaaSCity Directory"
+                    description="Open https://saascity.io in your default web browser"/>
+        </group>
+    </actions>
+</idea-plugin>
